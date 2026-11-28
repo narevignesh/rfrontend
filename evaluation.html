@@ -9,14 +9,14 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- Main Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="/">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
                 <i class="bi bi-book-half me-2" style="font-size: 1.35rem;"></i>
                 <span>ResearchX</span>
             </a>
@@ -25,11 +25,11 @@
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navContent">
                 <ul class="navbar-nav mb-2 mb-lg-0 gap-1">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/search">Search</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/summary">Summary</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/literature">Literature Review</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="/evaluation">Evaluation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+                    <li class="nav-item"><a class="nav-link" href="summary.html">Summary</a></li>
+                    <li class="nav-item"><a class="nav-link" href="literature.html">Literature Review</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="evaluation.html">Evaluation</a></li>
                 </ul>
             </div>
         </div>
@@ -44,15 +44,15 @@
                 <p class="text-muted small mb-0">Performance of ResearchX on dataset, retrieval, summarization, and RAG architectures.</p>
             </div>
             <div class="btn-group">
-                <a href="/api/evaluation/export/pdf" target="_blank" class="btn btn-sm btn-outline-danger fw-semibold">
+                <button type="button" id="btnExportEvalPdf" class="btn btn-sm btn-outline-danger fw-semibold">
                     <i class="bi bi-file-earmark-pdf"></i> PDF Report
-                </a>
-                <a href="/api/evaluation/export/csv" class="btn btn-sm btn-outline-secondary fw-semibold">
+                </button>
+                <button type="button" id="btnExportEvalCsv" class="btn btn-sm btn-outline-secondary fw-semibold">
                     <i class="bi bi-file-earmark-spreadsheet"></i> CSV
-                </a>
-                <a href="/api/evaluation/export/json" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                </button>
+                <button type="button" id="btnExportEvalJson" class="btn btn-sm btn-outline-secondary fw-semibold">
                     <i class="bi bi-code-slash"></i> JSON
-                </a>
+                </button>
             </div>
         </div>
 
@@ -583,26 +583,16 @@
                         <h6 class="fw-bold text-dark mb-0">Project Folder Structure</h6>
                     </div>
                     <div class="p-3 bg-light rounded border font-monospace small" style="line-height: 1.6; font-size: 0.83rem;">
-                        <div class="fw-bold text-dark"><i class="bi bi-folder-fill text-warning me-1"></i> ResearchX/</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> backend/</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-code text-primary me-1"></i> dataset.py</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-code text-primary me-1"></i> retrieval.py</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-code text-primary me-1"></i> rag.py</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-code text-primary me-1"></i> evaluation.py</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> frontend/</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> index.html</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> search.html</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> summary.html</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> literature.html</div>
-                        <div class="ps-5 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> evaluation.html</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> dataset/</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> uploads/</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> vector_store/</div>
-                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> results/</div>
-                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-code text-success me-1"></i> main.py</div>
-                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-code text-success me-1"></i> config.py</div>
-                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-muted me-1"></i> requirements.txt</div>
-                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-lock text-muted me-1"></i> .env</div>
+                        <div class="fw-bold text-dark"><i class="bi bi-folder-fill text-warning me-1"></i> rfrontend/</div>
+                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> css/</div>
+                        <div class="ps-5 text-secondary"><i class="bi bi-filetype-css text-primary me-1"></i> style.css</div>
+                        <div class="ps-3"><i class="bi bi-folder-fill text-warning me-1"></i> js/</div>
+                        <div class="ps-5 text-secondary"><i class="bi bi-filetype-js text-warning me-1"></i> app.js</div>
+                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> index.html</div>
+                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> search.html</div>
+                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> summary.html</div>
+                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> literature.html</div>
+                        <div class="ps-3 text-secondary"><i class="bi bi-file-earmark-text text-info me-1"></i> evaluation.html</div>
                     </div>
                 </div>
             </div>
@@ -630,9 +620,9 @@
                         </ul>
                     </div>
                     <div>
-                        <a href="/api/evaluation/export/pdf" target="_blank" class="btn btn-primary w-100 fw-semibold py-2">
-                            <i class="bi bi-box-arrow-up-right me-1"></i> Open Document
-                        </a>
+                        <button type="button" id="btnOpenEvalDoc" class="btn btn-primary w-100 fw-semibold py-2">
+                            <i class="bi bi-printer me-1"></i> Print / Save Report PDF
+                        </button>
                     </div>
                 </div>
             </div>
@@ -649,6 +639,6 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/js/app.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
